@@ -83,34 +83,7 @@ const Board = () => {
 
     getIssues();
   }, [boardId]);
-
-
-  const handleUpdateSection = async (
-    e: React.FormEvent<HTMLFormElement>,
-    sectionId: string,
-  ) => {
-    e.preventDefault();
-    if (!boardId) return;
-    wsSend({
-      type: "update_section",
-      boardId,
-      payload: {
-        title: updatedTitle,
-        sectionId,
-      },
-    });
-  };
-
-  const handleDeleteSection = async (sectionId: string) => {
-    if (!boardId) return;
-    wsSend({
-      type: "delete_section",
-      boardId,
-      payload: {
-        sectionId,
-      },
-    });
-  };
+ 
 
   const handleAddIssue = async (
     e: React.FormEvent<HTMLFormElement>,
@@ -168,50 +141,7 @@ const Board = () => {
             <div className="flex justify-evenly">
               {section.map((item) => (
                 <Section key={item.id} section={item}>
-                  <div>
-                    <Dialog>
-                      <DialogTrigger
-                        render={
-                          <Button
-                            variant="outline"
-                            onClick={() => setUpdatedTitle(item.title)}
-                          >
-                            Update Section
-                          </Button>
-                        }
-                      />
-
-                      <DialogContent className="sm:max-w-sm">
-                        <form
-                          className="m-5"
-                          onSubmit={(e) => handleUpdateSection(e, item.id)}
-                        >
-                          <Input
-                            type="text"
-                            value={updatedTitle}
-                            onChange={(e) => setUpdatedTitle(e.target.value)}
-                            placeholder="Section title"
-                          />
-
-                          <DialogFooter>
-                            <Button type="submit">Update Section</Button>
-                            <DialogClose
-                              render={
-                                <Button variant="outline" type="button">
-                                  Cancel
-                                </Button>
-                              }
-                            />
-                          </DialogFooter>
-                        </form>
-                      </DialogContent>
-                    </Dialog>
-                  </div>
-
-                  <Button onClick={() => handleDeleteSection(item.id)}>
-                    Delete Section
-                  </Button>
-
+                  
                   <div>
                     <Dialog>
                       <DialogTrigger
