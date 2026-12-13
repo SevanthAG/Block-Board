@@ -1,6 +1,6 @@
 import { useDrop } from "react-dnd";
 import type { ReactNode } from "react";
-import { useBoardStore } from "@/Store/BoardStrore";
+import {  useIssueStore } from "@/Store/IssueStore";
 import { useSocketStore } from "@/Store/socketStore";
 
 type BoardSection = {
@@ -20,7 +20,7 @@ type SectionProps = {
 };
 
 const Section = ({ section, children }: SectionProps) => {
-  const { moveIssue } = useBoardStore();
+  const { moveIssue } = useIssueStore();
   const { wsSend } = useSocketStore();
   const [{ isOver }, drop] = useDrop(() => ({
     accept: "ISSUE",

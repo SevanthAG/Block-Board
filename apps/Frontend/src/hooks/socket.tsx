@@ -1,3 +1,4 @@
+import { useIssueStore } from "@/Store/IssueStore";
 import { useSectionStore } from "@/Store/SectionStore";
 import { useSocketStore } from "@/Store/socketStore";
 import { useEffect } from "react";
@@ -8,6 +9,8 @@ export const useSocket = () => {
   const { boardId } = useParams();
   const { socket, wsSend, setSocket } = useSocketStore();
   const { addSection, updateSection, deleteSection } = useSectionStore();
+  const { addIssue, deleteIssue, updateIssue, moveIssue } =
+    useIssueStore();
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -41,21 +44,21 @@ export const useSocket = () => {
         deleteSection(parsedData.payload.id);
       }
 
-      //   if (parsedData.type == "Issue_Added") {
-      //     addIssue(parsedData.payload);
-      //   }
+      if (parsedData.type == "Issue_Added") {
+        addIssue(parsedData.payload);
+      }
 
-      //   if (parsedData.type === "issue_updated") {
-      //     updateIssue(parsedData.payload);
-      //   }
+      if (parsedData.type === "issue_updated") {
+        updateIssue(parsedData.payload);
+      }
 
-      //   if (parsedData.type == "issue_moved") {
-      //     moveIssue(parsedData.payload.id, parsedData.payload.sectionId);
-      //   }
+      if (parsedData.type == "issue_moved") {
+        moveIssue(parsedData.payload.id, parsedData.payload.sectionId);
+      }
 
-      //   if (parsedData.type == "issue_deleted") {
-      //     deleteIssue(parsedData.payload.id);
-      // }
+      if (parsedData.type == "issue_deleted") {
+        deleteIssue(parsedData.payload.id);
+      }
     };
 
     return () => {

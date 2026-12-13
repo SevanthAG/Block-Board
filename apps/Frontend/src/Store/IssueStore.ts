@@ -10,7 +10,7 @@ type Store = {
   moveIssue: (issueId: string, newSectionId: string) => void;
 };
 
-export const useBoardStore = create<Store>()((set, get) => ({
+export const useIssueStore = create<Store>()((set, get) => ({
   issue: [],
   moveIssue: (issueId, newSectionId) => {
     const { issue } = get();

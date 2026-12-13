@@ -3,6 +3,7 @@ import DisplaySection from "@/components/Board/DisplaySection";
 import { Navbar } from "@/components/Landing";
 import LogoutButton from "@/components/LogoutButton";
 import { useBoard } from "@/hooks/board";
+import { useIssue } from "@/hooks/issue";
 import { useSection } from "@/hooks/section";
 import { useSocket } from "@/hooks/socket";
 import { useDashboardStore } from "@/Store/DashboardStore";
@@ -19,6 +20,7 @@ const Board = () => {
 
   useSocket();
   useSection();
+  useIssue();
 
   return (
     <DndProvider backend={HTML5Backend}>

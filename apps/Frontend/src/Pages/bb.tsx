@@ -16,7 +16,7 @@ import IssueCard from "@/components/Board/IssueCard";
 import { DndProvider } from "react-dnd";
 import { HTML5Backend } from "react-dnd-html5-backend";
 import Section from "@/components/Board/Section";
-import { useBoardStore } from "@/Store/BoardStrore";
+import { useBoardStore } from "@/Store/IssueStore";
 import { useSocketStore } from "@/Store/socketStore";
 import type { WsEvent } from "types/client";
 
@@ -42,48 +42,6 @@ const Board = () => {
   const [updatedIssueTitle, setUpdatedIssueTitle] = useState("");
   const [updatedIssueDescription, setUpdatedIssueDescription] = useState("");
 
-  const navigate = useNavigate();
-
-    socket.onmessage = (event) => {
-      const parsedData = JSON.parse(event.data) as WsEvent;
-
-
-      if (parsedData.type == "Issue_Added") {
-        addIssue(parsedData.payload);
-      }
-
-      if (parsedData.type === "issue_updated") {
-        updateIssue(parsedData.payload);
-      }
-
-      if (parsedData.type == "issue_moved") {
-        moveIssue(parsedData.payload.id, parsedData.payload.sectionId);
-      }
-
-      if (parsedData.type == "issue_deleted") {
-        deleteIssue(parsedData.payload.id);
-      }
-    };
-
-    return () => {
-      socket.close();
-    };
-  }, [socket]);
-
-  useEffect(() => {
-
-    const getIssues = async () => {
-      try {
-        const response = await api.get(`/issue/board/${boardId}`);
-        putIssue(response.data.issues);
-      } catch (err) {
-        toast.add({ title: "Failed to load issues", type: "error" });
-      }
-    };
-
-    getIssues();
-  }, [boardId]);
- 
 
   const handleAddIssue = async (
     e: React.FormEvent<HTMLFormElement>,
