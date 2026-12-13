@@ -48,22 +48,6 @@ const Board = () => {
       const parsedData = JSON.parse(event.data) as WsEvent;
 
 
-      if (parsedData.type === "section_updated") {
-        setSection((prev) =>
-          prev.map((item) =>
-            item.id === parsedData.payload.id
-              ? { ...item, title: parsedData.payload.title }
-              : item,
-          ),
-        );
-      }
-
-      if (parsedData.type == "section_deleted") {
-        setSection((prev) =>
-          prev.filter((item) => item.id !== parsedData.payload.id),
-        );
-      }
-
       if (parsedData.type == "Issue_Added") {
         addIssue(parsedData.payload);
       }
@@ -181,9 +165,6 @@ const Board = () => {
     <DndProvider backend={HTML5Backend}>
       <div>
         <div>
-          {section.length === 0 ? (
-            <p>No sections yet</p>
-          ) : (
             <div className="flex justify-evenly">
               {section.map((item) => (
                 <Section key={item.id} section={item}>

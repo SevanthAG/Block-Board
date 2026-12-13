@@ -7,7 +7,7 @@ import type { WsEvent } from "types/client";
 export const useSocket = () => {
   const { boardId } = useParams();
   const { socket, wsSend, setSocket } = useSocketStore();
-  const { addSection } = useSectionStore();
+  const { addSection, updateSection, deleteSection } = useSectionStore();
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -33,21 +33,13 @@ export const useSocket = () => {
         addSection(parsedData.payload);
       }
 
-      //   if (parsedData.type === "section_updated") {
-      //     setSection((prev) =>
-      //       prev.map((item) =>
-      //         item.id === parsedData.payload.id
-      //           ? { ...item, title: parsedData.payload.title }
-      //           : item,
-      //       ),
-      //     );
-      //   }
+      if (parsedData.type === "section_updated") {
+        updateSection(parsedData.payload);
+      }
 
-      //   if (parsedData.type == "section_deleted") {
-      //     setSection((prev) =>
-      //       prev.filter((item) => item.id !== parsedData.payload.id),
-      //     );
-      //   }
+      if (parsedData.type == "section_deleted") {
+        deleteSection(parsedData.payload.id);
+      }
 
       //   if (parsedData.type == "Issue_Added") {
       //     addIssue(parsedData.payload);

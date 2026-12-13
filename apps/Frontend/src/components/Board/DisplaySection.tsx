@@ -1,6 +1,7 @@
 import { useSectionStore } from "@/Store/SectionStore";
 import { useParams } from "react-router";
 import Section from "./Section";
+import UpdateSectionButton from "./UpdateSectionButton";
 
 const DisplaySection = () => {
   const { boardId } = useParams();
@@ -11,10 +12,12 @@ const DisplaySection = () => {
   return (
     <div className="flex gap-4">
       {section
-        .filter((section) => section.boardId === boardId)
-        .map((section) => (
-          <Section key={section.id} section={section} />
-        ))}
+  .filter((section) => section.boardId === boardId)
+  .map((section) => (
+    <Section key={section.id} section={section}>
+      <UpdateSectionButton section={section} />
+    </Section>
+  ))}
     </div>
   );
 };
