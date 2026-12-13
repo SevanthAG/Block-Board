@@ -1,9 +1,8 @@
-import { WebSocketServer, WebSocket } from "ws";
+import { WebSocketServer } from "ws";
 import type { Server } from "http";
 import jwt from "jsonwebtoken";
 import type { AuthenticatedWebSocket, JwtUser } from "./lib/types";
 import { addSection, delteSection, updateSection } from "./listeners/section";
-import { parse } from "node:url";
 import { joinRoom } from "./listeners/rooms";
 import {
   createIssue,
