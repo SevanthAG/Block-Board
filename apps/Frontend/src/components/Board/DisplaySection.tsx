@@ -8,9 +8,9 @@ import { useSocketStore } from "@/Store/socketStore";
 const DisplaySection = () => {
   const { boardId } = useParams();
   const { section } = useSectionStore();
-  const {wsSend} = useSocketStore();
+  const { wsSend } = useSocketStore();
 
-   const handleDeleteSection = async (sectionId: string) => {
+  const handleDeleteSection = async (sectionId: string) => {
     if (!boardId) return;
     wsSend({
       type: "delete_section",

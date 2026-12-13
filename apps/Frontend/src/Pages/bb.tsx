@@ -10,15 +10,12 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
-import { Plus } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import IssueCard from "@/components/Board/IssueCard";
 import { DndProvider } from "react-dnd";
 import { HTML5Backend } from "react-dnd-html5-backend";
 import Section from "@/components/Board/Section";
-import { useBoardStore } from "@/Store/IssueStore";
 import { useSocketStore } from "@/Store/socketStore";
-import type { WsEvent } from "types/client";
 
 type BoardSection = {
   id: string;
@@ -101,49 +98,6 @@ const Board = () => {
                 <Section key={item.id} section={item}>
                   
                   <div>
-                    <Dialog>
-                      <DialogTrigger
-                        render={
-                          <Button variant="outline">
-                            {" "}
-                            <Plus /> Add Issue
-                          </Button>
-                        }
-                      />
-
-                      <DialogContent className="sm:max-w-sm">
-                        <form
-                          className="m-5"
-                          onSubmit={(e) => handleAddIssue(e, item.id)}
-                        >
-                          <Input
-                            type="text"
-                            value={issueTitle}
-                            onChange={(e) => setIssueTitle(e.target.value)}
-                            placeholder="Issue title"
-                          />
-                          <Input
-                            type="text"
-                            value={issueDescription}
-                            onChange={(e) =>
-                              setIssueDescription(e.target.value)
-                            }
-                            placeholder="Issue Description"
-                          />
-
-                          <DialogFooter>
-                            <Button type="submit">Add Issue</Button>
-                            <DialogClose
-                              render={
-                                <Button variant="outline" type="button">
-                                  Cancel
-                                </Button>
-                              }
-                            />
-                          </DialogFooter>
-                        </form>
-                      </DialogContent>
-                    </Dialog>
                   </div>
 
                   <div>
