@@ -6,7 +6,6 @@ import { Button } from "../ui/button";
 import { useSocketStore } from "@/Store/socketStore";
 import CreateIssue from "./CreateIssue";
 import { useIssueStore } from "@/Store/IssueStore";
-import IssueCard from "./IssueCard";
 import DisplayIssue from "./DisplayIssue";
 
 const DisplaySection = () => {

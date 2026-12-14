@@ -4,7 +4,6 @@ import { Button } from "../ui/button";
 import { useIssueStore } from "@/Store/IssueStore";
 import IssueCard from "./IssueCard";
 import UpdateIssue from "./UpdateIssue";
-import { useState } from "react";
 
 const DisplayIssue = ({ id }: { id: string }) => {
   const { boardId } = useParams();

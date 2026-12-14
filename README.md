@@ -1,159 +1,132 @@
-# Turborepo starter
+# BlockBoard
 
-This Turborepo starter is maintained by the Turborepo core team.
+BlockBoard is a real-time Kanban and project management application. Teams can organize work into organizations, boards, sections, and issues, with changes synchronized to connected board members.
 
-## Using this example
+## Features
 
-Run the following command:
+- User registration and cookie-based sign-in
+- Organization workspaces with admin and member roles
+- Boards and sections for organizing work
+- Issues with titles and descriptions
+- Live issue creation, editing, deletion, and movement across sections
+- Live section creation, editing, and deletion
 
-```sh
-npx create-turbo@latest
+## Tech stack
+
+- **Frontend:** React, TypeScript, Vite, Tailwind CSS
+- **Backend:** Bun, Express, WebSocket (`ws`)
+- **Database:** PostgreSQL with Prisma ORM
+- **Monorepo:** Bun workspaces and Turborepo
+
+## Repository structure
+
+```text
+apps/
+  Backend/       HTTP API and WebSocket server
+  Frontend/      React single-page application
+packages/
+  db/            Prisma schema, migrations, and database client
+  types/         Shared TypeScript event types
+  ui/            Shared UI components
+  eslint-config/ Shared lint configuration
+  typescript-config/ Shared TypeScript configurations
+Docs/
+  PROJECT_DOCUMENTATION.md  Detailed architecture and API guide
 ```
 
-## What's inside?
+## Requirements
 
-This Turborepo includes the following packages/apps:
+- Bun `1.4.2`
+- Node.js `24` or newer
+- PostgreSQL
 
-### Apps and Packages
+## Local development
 
-- `docs`: a [Next.js](https://nextjs.org/) app
-- `web`: another [Next.js](https://nextjs.org/) app
-- `@repo/ui`: a stub React component library shared by both `web` and `docs` applications
-- `@repo/eslint-config`: `eslint` configurations (includes `@next/eslint-plugin-next` and `eslint-config-prettier`)
-- `@repo/typescript-config`: `tsconfig.json`s used throughout the monorepo
+### 1. Install dependencies
 
-Each package/app is 100% [TypeScript](https://www.typescriptlang.org/).
+Run from the repository root:
 
-### Utilities
-
-This Turborepo has some additional tools already setup for you:
-
-- [TypeScript](https://www.typescriptlang.org/) for static type checking
-- [ESLint](https://eslint.org/) for code linting
-- [Prettier](https://prettier.io) for code formatting
-
-### Build
-
-To build all apps and packages, run the following command:
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed (recommended):
-
-```sh
-cd my-turborepo
-turbo build
+```bash
+bun install
 ```
 
-Without global `turbo`, use your package manager:
+### 2. Configure environment variables
 
-```sh
-cd my-turborepo
-npx turbo build
-bun exec turbo build
-bun exec turbo build
+Create `packages/db/.env`:
+
+```env
+DATABASE_URL="postgresql://USER:PASSWORD@localhost:5432/DATABASE_NAME?schema=public"
 ```
 
-You can build a specific package by using a [filter](https://turborepo.dev/docs/crafting-your-repository/running-tasks#using-filters):
+Create `apps/Backend/.env`:
 
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed:
-
-```sh
-turbo build --filter=docs
+```env
+JWT_SECRET="replace-with-a-long-random-secret"
 ```
 
-Without global `turbo`:
+The root [`.env.example`](.env.example) lists both required variables and where each value belongs. Keep real values private. Local `.env` files are ignored by Git. The database package loads `packages/db/.env` directly.
 
-```sh
-npx turbo build --filter=docs
-bun exec turbo build --filter=docs
-bun exec turbo build --filter=docs
+### 3. Apply migrations and generate Prisma Client
+
+From `packages/db`, run:
+
+```bash
+bunx prisma migrate dev --config prisma7.config.ts
+bunx prisma generate --config prisma7.config.ts
 ```
 
-### Develop
+### 4. Start the backend and frontend
 
-To develop all apps and packages, run the following command:
+Open two terminals from the repository root.
 
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed (recommended):
+Backend:
 
-```sh
-cd my-turborepo
-turbo dev
+```bash
+cd apps/Backend
+bun run dev
 ```
 
-Without global `turbo`, use your package manager:
+Frontend:
 
-```sh
-cd my-turborepo
-npx turbo dev
-bun exec turbo dev
-bun exec turbo dev
+```bash
+cd apps/Frontend
+bun run dev
 ```
 
-You can develop a specific package by using a [filter](https://turborepo.dev/docs/crafting-your-repository/running-tasks#using-filters):
+The backend serves HTTP and WebSocket traffic on `http://localhost:3000`. The Vite development server is available at `http://localhost:5173` by default. The frontend API URL and backend CORS allowlist currently target local development.
 
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed:
+## Workspace scripts
 
-```sh
-turbo dev --filter=web
-```
+From the repository root:
 
-Without global `turbo`:
+| Command | Description |
+| --- | --- |
+| `bun run dev` | Start workspace development tasks through Turborepo |
+| `bun run build` | Build workspace packages that define a build task |
+| `bun run lint` | Lint workspace packages that define a lint task |
+| `bun run check-types` | Type-check workspace packages that define a check-types task |
+| `bun run format` | Format TypeScript and Markdown files with Prettier |
 
-```sh
-npx turbo dev --filter=web
-bun exec turbo dev --filter=web
-bun exec turbo dev --filter=web
-```
+The frontend also provides `bun run build`, `bun run lint`, and `bun run preview` from `apps/Frontend`.
 
-### Remote Caching
+## Application routes
 
-> [!TIP]
-> Vercel Remote Cache is free for all plans. Get started today at [vercel.com](https://vercel.com/signup?utm_source=remote-cache-sdk&utm_campaign=free_remote_cache).
+| Route | Description |
+| --- | --- |
+| `/` | Landing page |
+| `/signin` | Sign in |
+| `/signup` | Create an account |
+| `/dashboard` | User dashboard |
+| `/organization/:orgId/dashboard` | Organization dashboard |
+| `/organization/:orgId/settings` | Organization settings and members |
+| `/organization/:orgId/board/:boardId` | Kanban board |
 
-Turborepo can use a technique known as [Remote Caching](https://turborepo.dev/docs/core-concepts/remote-caching) to share cache artifacts across machines, enabling you to share build caches with your team and CI/CD pipelines.
+Dashboard, organization, and board routes require authentication.
 
-By default, Turborepo will cache locally. To enable Remote Caching you will need an account with Vercel. If you don't have an account you can [create one](https://vercel.com/signup?utm_source=turborepo-examples), then enter the following commands:
+## Current scope
 
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed (recommended):
+Issues currently contain a title and description. Assignees, due dates, labels, priorities, and comments are not part of the current data model. See [the detailed project documentation](Docs/PROJECT_DOCUMENTATION.md) for the architecture, API routes, WebSocket event shapes, data model, and known gaps.
 
-```sh
-cd my-turborepo
-turbo login
-```
+## Security and deployment configuration
 
-Without global `turbo`, use your package manager:
-
-```sh
-cd my-turborepo
-npx turbo login
-bun exec turbo login
-bun exec turbo login
-```
-
-This will authenticate the Turborepo CLI with your [Vercel account](https://vercel.com/docs/concepts/personal-accounts/overview).
-
-Next, you can link your Turborepo to your Remote Cache by running the following command from the root of your Turborepo:
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed:
-
-```sh
-turbo link
-```
-
-Without global `turbo`:
-
-```sh
-npx turbo link
-bun exec turbo link
-bun exec turbo link
-```
-
-## Useful Links
-
-Learn more about the power of Turborepo:
-
-- [Tasks](https://turborepo.dev/docs/crafting-your-repository/running-tasks)
-- [Caching](https://turborepo.dev/docs/crafting-your-repository/caching)
-- [Remote Caching](https://turborepo.dev/docs/core-concepts/remote-caching)
-- [Filtering](https://turborepo.dev/docs/crafting-your-repository/running-tasks#using-filters)
-- [Configuration Options](https://turborepo.dev/docs/reference/configuration)
-- [CLI Usage](https://turborepo.dev/docs/reference/command-line-reference)
+The current configuration is intended for local development. Before deployment, configure the frontend API endpoint and backend CORS origins for the deployed domains, and use secure cookie settings over HTTPS. Do not commit secrets or local environment files.
