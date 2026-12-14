@@ -11,7 +11,10 @@ import { Input } from "../ui/input";
 import { useParams } from "react-router";
 import { useSocketStore } from "@/Store/socketStore";
 
-const UpdateIssue = () => {
+type Props = {
+  issue: { id: string; title: string; description: string; sectionId: string };
+};
+const UpdateIssue = ({ issue }: Props) => {
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
   const [open, setOpen] = useState(false);
@@ -36,6 +39,7 @@ const UpdateIssue = () => {
         description: description,
       },
     });
+    setOpen(false);
   };
 
   return (
@@ -46,8 +50,8 @@ const UpdateIssue = () => {
             <Button
               variant="outline"
               onClick={() => {
-                setTitle(c.title);
-                setDescription(c.description);
+                setTitle(issue.title);
+                setDescription(issue.description);
               }}
             >
               Update Issue
@@ -58,7 +62,7 @@ const UpdateIssue = () => {
         <DialogContent className="sm:max-w-sm">
           <form
             className="m-5"
-            onSubmit={(e) => handleSubmit(e, c.id, item.id)}
+            onSubmit={(e) => handleSubmit(e, issue.id, issue.sectionId)}
           >
             <Input
               value={title}

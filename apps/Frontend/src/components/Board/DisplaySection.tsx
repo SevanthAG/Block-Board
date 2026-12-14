@@ -4,10 +4,15 @@ import Section from "./Section";
 import UpdateSectionButton from "./UpdateSectionButton";
 import { Button } from "../ui/button";
 import { useSocketStore } from "@/Store/socketStore";
+import CreateIssue from "./CreateIssue";
+import { useIssueStore } from "@/Store/IssueStore";
+import IssueCard from "./IssueCard";
+import DisplayIssue from "./DisplayIssue";
 
 const DisplaySection = () => {
   const { boardId } = useParams();
   const { section } = useSectionStore();
+  const { issue } = useIssueStore();
   const { wsSend } = useSocketStore();
 
   const handleDeleteSection = async (sectionId: string) => {
@@ -33,6 +38,8 @@ const DisplaySection = () => {
             <Button onClick={() => handleDeleteSection(section.id)}>
               Delete Section
             </Button>
+            <CreateIssue id={section.id} />
+            <DisplayIssue id={section.id}/>
           </Section>
         ))}
     </div>

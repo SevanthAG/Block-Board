@@ -12,7 +12,7 @@ import { Button } from "../ui/button";
 import { Plus } from "lucide-react";
 import { Input } from "../ui/input";
 
-const CreateIssue = () => {
+const CreateIssue = ({ id }: { id: string }) => {
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
   const { boardId } = useParams();
@@ -53,7 +53,7 @@ const CreateIssue = () => {
           />
 
           <DialogContent className="sm:max-w-sm">
-            <form className="m-5" onSubmit={(e) => handleSubmit(e, item.id)}>
+            <form className="m-5" onSubmit={(e) => handleSubmit(e, id)}>
               <Input
                 type="text"
                 value={title}
