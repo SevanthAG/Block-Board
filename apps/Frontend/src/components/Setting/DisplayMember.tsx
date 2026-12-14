@@ -72,7 +72,7 @@ const DisplayMember = () => {
                         "inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold tracking-wide",
                         m.role === "ADMIN"
                           ? "border-amber-500/30 bg-amber-400/15 text-amber-700 dark:text-amber-300"
-                          : "border-border/80 bg-muted/70 text-muted-foreground"
+                          : "border-border/80 bg-muted/70 text-muted-foreground",
                       )}
                     >
                       {m.role}

@@ -98,7 +98,12 @@ const currentYear = new Date().getFullYear();
 
 export function Footer({ className }: FooterProps) {
   return (
-    <footer className={cn("mt-auto border-t border-border/40 bg-card/40 backdrop-blur-sm", className)}>
+    <footer
+      className={cn(
+        "mt-auto border-t border-border/40 bg-card/40 backdrop-blur-sm",
+        className,
+      )}
+    >
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl py-3 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-muted-foreground">
         {/* Left: Logo & Copyright */}
         <div className="flex items-center gap-3">

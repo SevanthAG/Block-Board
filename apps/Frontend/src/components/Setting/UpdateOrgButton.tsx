@@ -89,7 +89,11 @@ const UpdateOrgButton = () => {
             <DialogFooter>
               <DialogClose
                 render={
-                  <Button variant="outline" type="button" className="rounded-xl">
+                  <Button
+                    variant="outline"
+                    type="button"
+                    className="rounded-xl"
+                  >
                     Cancel
                   </Button>
                 }

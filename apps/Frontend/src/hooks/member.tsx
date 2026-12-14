@@ -5,7 +5,6 @@ import axios from "axios";
 import { useEffect } from "react";
 import { useParams } from "react-router";
 
-
 type Member = {
   id: string;
   email: string;
@@ -13,15 +12,18 @@ type Member = {
 };
 
 type AddMemberInput = {
-    email: string,
-    role: Member["role"]
-}
+  email: string;
+  role: Member["role"];
+};
 
 export const useMember = () => {
   const { orgId } = useParams();
-  const { addMember,setMembers } = useMemberStore();
+  const { addMember, setMembers } = useMemberStore();
 
-  const Addmember = async ({email, role}:AddMemberInput): Promise<boolean>  => {
+  const Addmember = async ({
+    email,
+    role,
+  }: AddMemberInput): Promise<boolean> => {
     if (!email.trim()) {
       toast.add({
         title: "Email Required",
@@ -32,7 +34,7 @@ export const useMember = () => {
 
     try {
       const response = await api.post(`/member/${orgId}`, {
-        email : email,
+        email: email,
         role,
       });
       addMember(response.data.member);
@@ -58,7 +60,7 @@ export const useMember = () => {
     }
   };
 
-    useEffect(() => {
+  useEffect(() => {
     const getMembers = async () => {
       try {
         const response = await api.get(`/member/${orgId}`);
@@ -73,5 +75,5 @@ export const useMember = () => {
     getMembers();
   }, [orgId]);
 
-  return {Addmember}
+  return { Addmember };
 };

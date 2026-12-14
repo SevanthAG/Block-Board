@@ -1,6 +1,6 @@
 import { api } from "@/lib/api";
 import { useEffect, useState } from "react";
-import {  Navigate, Outlet  } from "react-router";
+import { Navigate, Outlet } from "react-router";
 import Loader from "./Loader";
 
 const ProtectedRoutes = () => {
@@ -21,9 +21,9 @@ const ProtectedRoutes = () => {
     getMe();
   }, []);
 
-  if(loading) return <Loader />;
+  if (loading) return <Loader />;
 
-  return isAuthenticated ? <Outlet /> : <Navigate to = "/" replace />;
+  return isAuthenticated ? <Outlet /> : <Navigate to="/" replace />;
 };
 
 export default ProtectedRoutes;

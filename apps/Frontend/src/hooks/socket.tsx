@@ -9,8 +9,7 @@ export const useSocket = () => {
   const { boardId } = useParams();
   const { socket, wsSend, setSocket } = useSocketStore();
   const { addSection, updateSection, deleteSection } = useSectionStore();
-  const { addIssue, deleteIssue, updateIssue, moveIssue } =
-    useIssueStore();
+  const { addIssue, deleteIssue, updateIssue, moveIssue } = useIssueStore();
   const navigate = useNavigate();
 
   useEffect(() => {

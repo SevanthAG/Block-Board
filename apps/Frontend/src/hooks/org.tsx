@@ -77,7 +77,7 @@ export const useOrg = () => {
     try {
       const response = await api.patch(`/organization/${orgId}`, {
         orgName: orgName,
-        description: description
+        description: description,
       });
 
       toast.add({
@@ -105,7 +105,7 @@ export const useOrg = () => {
           });
       }
     }
-    return false
+    return false;
   };
 
   return { createOrganization, handleUpdateOrganization };

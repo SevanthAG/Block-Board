@@ -6,7 +6,7 @@ import { useParams } from "react-router";
 
 export const useSection = () => {
   const { boardId } = useParams();
-  const {setSection} = useSectionStore();
+  const { setSection } = useSectionStore();
 
   useEffect(() => {
     const getSection = async () => {

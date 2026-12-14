@@ -35,7 +35,7 @@ const IssueCard = ({ issue, children }: IssueCardProps) => {
         "group relative overflow-hidden rounded-xl border border-border/70 bg-card/90 p-3.5 shadow-xs transition-all duration-200 cursor-grab active:cursor-grabbing",
         isDragging
           ? "opacity-45 scale-[0.98] border-primary/50 shadow-lg"
-          : "hover:border-primary/40 hover:shadow-md"
+          : "hover:border-primary/40 hover:shadow-md",
       )}
     >
       <div className="absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-primary to-primary/40 opacity-0 group-hover:opacity-100 transition-opacity" />

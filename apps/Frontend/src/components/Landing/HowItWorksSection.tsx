@@ -37,7 +37,10 @@ interface HowItWorksProps {
 
 export function HowItWorksSection({ className }: HowItWorksProps) {
   return (
-    <section id="how-it-works" className={cn("py-16 sm:py-24 relative", className)}>
+    <section
+      id="how-it-works"
+      className={cn("py-16 sm:py-24 relative", className)}
+    >
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl">
         <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
           <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-foreground">

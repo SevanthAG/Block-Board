@@ -10,7 +10,7 @@ export function Navbar({ className }: NavbarProps) {
     <header
       className={cn(
         "sticky top-0 z-50 w-full border-b border-border/50 bg-background/80 backdrop-blur-md transition-all",
-        className
+        className,
       )}
     >
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl h-16 flex items-center justify-between gap-4">

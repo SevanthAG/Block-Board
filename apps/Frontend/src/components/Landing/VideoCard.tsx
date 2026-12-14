@@ -64,7 +64,7 @@ export function VideoCard({
     <div
       className={cn(
         "relative mx-auto w-full max-w-4xl rounded-2xl border border-border/60 bg-card p-2 shadow-2xl transition-all duration-300 hover:border-primary/30",
-        className
+        className,
       )}
     >
       {/* Subtle outer glow backdrop */}
@@ -174,11 +174,14 @@ export function VideoCard({
               )}
             </button>
             <span className="font-mono text-[11px]">
-              {formatTime(currentTime)} / {formatTime(totalDuration) || duration}
+              {formatTime(currentTime)} /{" "}
+              {formatTime(totalDuration) || duration}
             </span>
           </div>
           <div className="flex items-center gap-2.5">
-            <span className="text-[11px] font-semibold text-primary">1080p HD</span>
+            <span className="text-[11px] font-semibold text-primary">
+              1080p HD
+            </span>
             <button
               type="button"
               onClick={handleFullscreen}

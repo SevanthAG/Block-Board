@@ -26,12 +26,14 @@ export function SignupButton({
       size={size}
       className={cn(
         "cursor-pointer font-medium shadow-sm transition-all hover:shadow-md",
-        className
+        className,
       )}
       onClick={() => navigate("/signup")}
     >
       <span>{children}</span>
-      {showIcon && <ArrowRight className="size-4 ml-1 transition-transform group-hover/button:translate-x-0.5" />}
+      {showIcon && (
+        <ArrowRight className="size-4 ml-1 transition-transform group-hover/button:translate-x-0.5" />
+      )}
     </Button>
   );
 }

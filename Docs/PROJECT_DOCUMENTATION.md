@@ -38,15 +38,15 @@ Docs/            Project notes and documentation
 
 Routes are defined in `apps/Frontend/src/App.tsx`:
 
-| Route | Purpose |
-| --- | --- |
-| `/` and `/landing` | Public landing page |
-| `/signin` | Sign-in page |
-| `/signup` | Registration page |
-| `/dashboard` | User dashboard |
-| `/organization/:orgId/dashboard` | Organization dashboard |
-| `/organization/:orgId/settings` | Organization settings and members |
-| `/organization/:orgId/board/:boardId` | Kanban board |
+| Route                                 | Purpose                           |
+| ------------------------------------- | --------------------------------- |
+| `/` and `/landing`                    | Public landing page               |
+| `/signin`                             | Sign-in page                      |
+| `/signup`                             | Registration page                 |
+| `/dashboard`                          | User dashboard                    |
+| `/organization/:orgId/dashboard`      | Organization dashboard            |
+| `/organization/:orgId/settings`       | Organization settings and members |
+| `/organization/:orgId/board/:boardId` | Kanban board                      |
 
 Routes beneath `ProtectedRoutes` require an authenticated user.
 
@@ -64,14 +64,14 @@ The backend listens on port `3000`; the Vite development server uses its default
 
 The Prisma schema defines these entities:
 
-| Model | Purpose | Important relationships/fields |
-| --- | --- | --- |
-| `User` | Application account | Unique email, hashed password, memberships |
-| `Organization` | Workspace/team | Name, description, memberships, boards |
-| `Membership` | User's organization access | User, organization, role (`ADMIN` or `MEMBER`) |
-| `Board` | Work board | Title, organization, sections |
-| `Section` | Board column/list | Title, board, issues |
-| `Issue` | Work item/card | Title, description, section |
+| Model          | Purpose                    | Important relationships/fields                 |
+| -------------- | -------------------------- | ---------------------------------------------- |
+| `User`         | Application account        | Unique email, hashed password, memberships     |
+| `Organization` | Workspace/team             | Name, description, memberships, boards         |
+| `Membership`   | User's organization access | User, organization, role (`ADMIN` or `MEMBER`) |
+| `Board`        | Work board                 | Title, organization, sections                  |
+| `Section`      | Board column/list          | Title, board, issues                           |
+| `Issue`        | Work item/card             | Title, description, section                    |
 
 IDs are UUID strings. The current schema does not include issue ordering, assignment, due dates, comments, labels, or priority fields.
 
@@ -81,50 +81,50 @@ All routes except the authentication endpoints listed below use the authenticati
 
 ### Authentication — `/api/auth`
 
-| Method | Path | Purpose |
-| --- | --- | --- |
-| `POST` | `/signup` | Create an account |
+| Method | Path      | Purpose                                    |
+| ------ | --------- | ------------------------------------------ |
+| `POST` | `/signup` | Create an account                          |
 | `POST` | `/signin` | Verify credentials and set the auth cookie |
-| `GET` | `/me` | Return the current user's ID and email |
-| `POST` | `/logout` | Clear the auth cookie |
+| `GET`  | `/me`     | Return the current user's ID and email     |
+| `POST` | `/logout` | Clear the auth cookie                      |
 
 ### Organizations — `/api/organization`
 
-| Method | Path | Purpose |
-| --- | --- | --- |
-| `POST` | `/` | Create an organization; creator becomes admin |
-| `GET` | `/` | List organizations for the current user |
+| Method  | Path      | Purpose                                                  |
+| ------- | --------- | -------------------------------------------------------- |
+| `POST`  | `/`       | Create an organization; creator becomes admin            |
+| `GET`   | `/`       | List organizations for the current user                  |
 | `PATCH` | `/:orgId` | Update organization name and/or description (admin only) |
 
 ### Members — `/api/member`
 
-| Method | Path | Purpose |
-| --- | --- | --- |
+| Method | Path      | Purpose                                                        |
+| ------ | --------- | -------------------------------------------------------------- |
 | `POST` | `/:orgId` | Add an existing account by email and set its role (admin only) |
-| `GET` | `/:orgId` | List members of an organization |
+| `GET`  | `/:orgId` | List members of an organization                                |
 
 ### Boards — `/api/board`
 
-| Method | Path | Purpose |
-| --- | --- | --- |
-| `POST` | `/:orgId` | Create a board (admin only) |
-| `GET` | `/:orgId` | List boards in an organization |
-| `PATCH` | `/:orgId/:boardId` | Rename a board (admin only) |
+| Method  | Path               | Purpose                        |
+| ------- | ------------------ | ------------------------------ |
+| `POST`  | `/:orgId`          | Create a board (admin only)    |
+| `GET`   | `/:orgId`          | List boards in an organization |
+| `PATCH` | `/:orgId/:boardId` | Rename a board (admin only)    |
 
 ### Sections — `/api/section`
 
-| Method | Path | Purpose |
-| --- | --- | --- |
-| `GET` | `/:boardId` | List sections for a board |
+| Method | Path        | Purpose                   |
+| ------ | ----------- | ------------------------- |
+| `GET`  | `/:boardId` | List sections for a board |
 
 Section creation, renaming, and deletion are handled through WebSocket events.
 
 ### Issues — `/api/issue`
 
-| Method | Path | Purpose |
-| --- | --- | --- |
-| `GET` | `/:sectionId` | List issues in a section |
-| `GET` | `/board/:boardId` | List issues across a board |
+| Method | Path              | Purpose                    |
+| ------ | ----------------- | -------------------------- |
+| `GET`  | `/:sectionId`     | List issues in a section   |
+| `GET`  | `/board/:boardId` | List issues across a board |
 
 Issue creation, updates, deletion, and movement are handled through WebSocket events.
 
@@ -132,16 +132,16 @@ Issue creation, updates, deletion, and movement are handled through WebSocket ev
 
 Client messages include a `type`, `boardId`, and, where needed, a `payload`. Shared event shapes are defined in `packages/types/index.ts`.
 
-| Client event | Payload | Result |
-| --- | --- | --- |
-| `join_room` | `boardId` | Subscribe the socket to a board room |
-| `add_section` | `title` | Create a section |
-| `update_section` | `sectionId`, `title` | Rename a section |
-| `delete_section` | `sectionId` | Delete a section |
-| `add_issue` | `sectionId`, `title`, `description` | Create an issue |
-| `update_issue` | `sectionId`, `issueId`, `title`, `description` | Update an issue |
-| `delete_issue` | `sectionId`, `issueId` | Delete an issue |
-| `move_issue` | `issueId`, `sectionId`, `newSectionId` | Move an issue to another section |
+| Client event     | Payload                                        | Result                               |
+| ---------------- | ---------------------------------------------- | ------------------------------------ |
+| `join_room`      | `boardId`                                      | Subscribe the socket to a board room |
+| `add_section`    | `title`                                        | Create a section                     |
+| `update_section` | `sectionId`, `title`                           | Rename a section                     |
+| `delete_section` | `sectionId`                                    | Delete a section                     |
+| `add_issue`      | `sectionId`, `title`, `description`            | Create an issue                      |
+| `update_issue`   | `sectionId`, `issueId`, `title`, `description` | Update an issue                      |
+| `delete_issue`   | `sectionId`, `issueId`                         | Delete an issue                      |
+| `move_issue`     | `issueId`, `sectionId`, `newSectionId`         | Move an issue to another section     |
 
 Server broadcasts include `section_added`, `section_updated`, `section_deleted`, `Issue_Added`, `issue_updated`, `issue_deleted`, and `issue_moved`.
 
@@ -193,13 +193,13 @@ The root defines Turborepo `dev`, `build`, `lint`, and `check-types` commands. I
 
 Root scripts in `package.json`:
 
-| Command | Action |
-| --- | --- |
-| `bun run dev` | Run workspace development tasks through Turbo |
-| `bun run build` | Run workspace build tasks through Turbo |
-| `bun run lint` | Run workspace lint tasks through Turbo |
-| `bun run check-types` | Run workspace type-check tasks through Turbo |
-| `bun run format` | Format TypeScript and Markdown files with Prettier |
+| Command               | Action                                             |
+| --------------------- | -------------------------------------------------- |
+| `bun run dev`         | Run workspace development tasks through Turbo      |
+| `bun run build`       | Run workspace build tasks through Turbo            |
+| `bun run lint`        | Run workspace lint tasks through Turbo             |
+| `bun run check-types` | Run workspace type-check tasks through Turbo       |
+| `bun run format`      | Format TypeScript and Markdown files with Prettier |
 
 The frontend build runs TypeScript project compilation followed by Vite. The backend package currently has no build, lint, or type-check script of its own.
 

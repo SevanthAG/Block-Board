@@ -10,9 +10,8 @@ import { useOrganizationStore } from "@/Store/OrganizationStore";
 import { useNavigate, useParams } from "react-router";
 
 const SelectOrganization = () => {
-
   const { organization } = useOrganizationStore();
-  const {orgId} = useParams();
+  const { orgId } = useParams();
   const navigate = useNavigate();
 
   return (
@@ -38,7 +37,11 @@ const SelectOrganization = () => {
           )}
           <SelectGroup>
             {organization.map((org) => (
-              <SelectItem key={org.id} value={org.id} className="cursor-pointer rounded-lg">
+              <SelectItem
+                key={org.id}
+                value={org.id}
+                className="cursor-pointer rounded-lg"
+              >
                 {org.name}
               </SelectItem>
             ))}

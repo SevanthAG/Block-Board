@@ -58,7 +58,7 @@ const Section = ({
         "w-[300px] sm:w-[330px] shrink-0 rounded-2xl border p-4 flex flex-col gap-3.5 transition-all duration-200",
         isOver
           ? "border-primary/60 bg-primary/5 ring-2 ring-primary/20 shadow-md"
-          : "border-border/70 bg-background/60 shadow-xs"
+          : "border-border/70 bg-background/60 shadow-xs",
       )}
     >
       {/* Section Header: Title + Update / Delete actions */}

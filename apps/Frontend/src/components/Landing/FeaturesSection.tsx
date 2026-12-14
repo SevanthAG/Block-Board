@@ -111,7 +111,8 @@ export function FeaturesSection({ className }: FeaturesSectionProps) {
             Built for High-Velocity <span className="bg-amber-300">Teams</span>
           </h2>
           <p className="mt-3 text-base sm:text-lg text-muted-foreground">
-            Everything you need to orchestrate complex projects, sync updates live, and deliver without friction.
+            Everything you need to orchestrate complex projects, sync updates
+            live, and deliver without friction.
           </p>
         </div>
 
@@ -177,7 +178,7 @@ export function FeaturesSection({ className }: FeaturesSectionProps) {
                       "h-2 rounded-full transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer",
                       current === index + 1
                         ? "w-8 bg-primary"
-                        : "w-2 bg-muted-foreground/30 hover:bg-muted-foreground/60"
+                        : "w-2 bg-muted-foreground/30 hover:bg-muted-foreground/60",
                     )}
                   />
                 ))}

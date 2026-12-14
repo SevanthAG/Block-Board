@@ -99,27 +99,27 @@ The backend serves HTTP and WebSocket traffic on `http://localhost:3000`. The Vi
 
 From the repository root:
 
-| Command | Description |
-| --- | --- |
-| `bun run dev` | Start workspace development tasks through Turborepo |
-| `bun run build` | Build workspace packages that define a build task |
-| `bun run lint` | Lint workspace packages that define a lint task |
+| Command               | Description                                                  |
+| --------------------- | ------------------------------------------------------------ |
+| `bun run dev`         | Start workspace development tasks through Turborepo          |
+| `bun run build`       | Build workspace packages that define a build task            |
+| `bun run lint`        | Lint workspace packages that define a lint task              |
 | `bun run check-types` | Type-check workspace packages that define a check-types task |
-| `bun run format` | Format TypeScript and Markdown files with Prettier |
+| `bun run format`      | Format TypeScript and Markdown files with Prettier           |
 
 The frontend also provides `bun run build`, `bun run lint`, and `bun run preview` from `apps/Frontend`.
 
 ## Application routes
 
-| Route | Description |
-| --- | --- |
-| `/` | Landing page |
-| `/signin` | Sign in |
-| `/signup` | Create an account |
-| `/dashboard` | User dashboard |
-| `/organization/:orgId/dashboard` | Organization dashboard |
-| `/organization/:orgId/settings` | Organization settings and members |
-| `/organization/:orgId/board/:boardId` | Kanban board |
+| Route                                 | Description                       |
+| ------------------------------------- | --------------------------------- |
+| `/`                                   | Landing page                      |
+| `/signin`                             | Sign in                           |
+| `/signup`                             | Create an account                 |
+| `/dashboard`                          | User dashboard                    |
+| `/organization/:orgId/dashboard`      | Organization dashboard            |
+| `/organization/:orgId/settings`       | Organization settings and members |
+| `/organization/:orgId/board/:boardId` | Kanban board                      |
 
 Dashboard, organization, and board routes require authentication.
 

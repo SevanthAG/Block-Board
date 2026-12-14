@@ -10,17 +10,30 @@ interface HeroSectionProps {
 
 export function HeroSection({ className }: HeroSectionProps) {
   return (
-    <section className={cn("relative pt-12 pb-16 sm:pt-20 sm:pb-24 overflow-hidden", className)}>
+    <section
+      className={cn(
+        "relative pt-12 pb-16 sm:pt-20 sm:pb-24 overflow-hidden",
+        className,
+      )}
+    >
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl">
         <div className="text-center max-w-3xl mx-auto space-y-6">
           {/* Brand Logo */}
-                  <div>
-                    <Logo size="lg" />
-                  </div>
+          <div>
+            <Logo size="lg" />
+          </div>
 
           {/* Main Headline from Docs/BlockBoard.md */}
           <h1 className="text-4xl sm:text-5xl md:text-6xl font-black tracking-tight text-foreground leading-[1.15]">
-            <span className="bg-blue-400 rounded-2xl">Real-<span className="text-amber-200">Time</span></span> Kanban and Project Management <span className="bg-blue-400 rounded p-0.5 text-amber-50"> <span className="text-white">Plat</span><span className="text-yellow-300">form</span></span>
+            <span className="bg-blue-400 rounded-2xl">
+              Real-<span className="text-amber-200">Time</span>
+            </span>{" "}
+            Kanban and Project Management{" "}
+            <span className="bg-blue-400 rounded p-0.5 text-amber-50">
+              {" "}
+              <span className="text-white">Plat</span>
+              <span className="text-yellow-300">form</span>
+            </span>
           </h1>
 
           {/* Action Buttons */}
