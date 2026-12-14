@@ -6,11 +6,14 @@ import {
   DialogClose,
   DialogContent,
   DialogFooter,
+  DialogHeader,
+  DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { Button } from "../ui/button";
 import { Plus } from "lucide-react";
 import { Input } from "../ui/input";
+import { Label } from "../ui/label";
 
 const CreateIssue = ({ id }: { id: string }) => {
   const [title, setTitle] = useState("");
@@ -40,47 +43,65 @@ const CreateIssue = ({ id }: { id: string }) => {
   };
 
   return (
-    <div>
-      <div>
-        <Dialog open={open} onOpenChange={setOpen}>
-          <DialogTrigger
-            render={
-              <Button variant="outline">
-                {" "}
-                <Plus /> Add Issue
-              </Button>
-            }
-          />
+    <div className="w-full">
+      <Dialog open={open} onOpenChange={setOpen}>
+        <DialogTrigger
+          render={
+            <Button
+              variant="outline"
+              className="w-full h-10 px-4 rounded-xl font-medium border-dashed border-border/80 bg-card/90 hover:bg-card hover:border-primary/40 shadow-xs transition-all cursor-pointer"
+            >
+              <Plus className="size-4" />
+              Add Issue
+            </Button>
+          }
+        />
 
-          <DialogContent className="sm:max-w-sm">
-            <form className="m-5" onSubmit={(e) => handleSubmit(e, id)}>
+        <DialogContent className="sm:max-w-sm rounded-2xl">
+          <DialogHeader>
+            <DialogTitle className="font-bold tracking-tight">
+              Add Issue
+            </DialogTitle>
+          </DialogHeader>
+          <form
+            className="flex flex-col gap-4 pt-1"
+            onSubmit={(e) => handleSubmit(e, id)}
+          >
+            <div className="flex flex-col gap-2">
+              <Label>Issue Title</Label>
               <Input
                 type="text"
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
-                placeholder="Issue title"
+                placeholder="e.g. Fix auth redirect"
               />
+            </div>
+
+            <div className="flex flex-col gap-2">
+              <Label>Description</Label>
               <Input
                 type="text"
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
-                placeholder="Issue Description"
+                placeholder="What needs to be done?"
               />
+            </div>
 
-              <DialogFooter>
-                <Button type="submit">Add Issue</Button>
-                <DialogClose
-                  render={
-                    <Button variant="outline" type="button">
-                      Cancel
-                    </Button>
-                  }
-                />
-              </DialogFooter>
-            </form>
-          </DialogContent>
-        </Dialog>
-      </div>
+            <DialogFooter>
+              <DialogClose
+                render={
+                  <Button variant="outline" type="button" className="rounded-xl">
+                    Cancel
+                  </Button>
+                }
+              />
+              <Button type="submit" className="rounded-xl font-semibold">
+                Add Issue
+              </Button>
+            </DialogFooter>
+          </form>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 };
